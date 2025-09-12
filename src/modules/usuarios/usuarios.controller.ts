@@ -19,7 +19,7 @@ import { Usuarios } from './entities/usuarios.entity';
 
 import { JwtAuthGuard } from '../../auth/guards/jwt-auth.guard';
 import { RolesGuard } from '../../auth/guards/roles.guard';
-import { RequiresAdmin, RequiresSuperAdmin, Roles } from '../../auth/decorators/roles.decorator';
+import { RequiresAdmin, RequiresEstudiante, RequiresSuperAdmin, Roles } from '../../auth/decorators/roles.decorator';
 import { CurrentUser } from '../../auth/decorators/current-user.decorator';
 
 
@@ -57,7 +57,6 @@ export class UsuariosController {
   @ApiOperation({ summary: 'Get current user profile - ANY AUTHENTICATED USER' })
   @ApiResponse({ status: 200, description: 'Perfil del usuario actual.', type: Usuarios })
   async getCurrentUser(@CurrentUser() user: any): Promise<any> {
-    // ✅ Cualquier usuario autenticado puede ver su propio perfil
     return await this.usuariosService.findOne(user.userId);
   }
 
